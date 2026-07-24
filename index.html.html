@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>광복의 빛, 청렴으로 잇다</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700;900&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#161c2c;
+    --night:#1c2947;
+    --night-deep:#121a30;
+    --paper:#f2ead9;
+    --paper-soft:#e9dfc7;
+    --gold:#cc9a3d;
+    --gold-bright:#f0c66b;
+    --ember:#a8433a;
+    --pine:#4c6753;
+    --line: rgba(240,198,107,0.22);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse at 50% -10%, #26355c 0%, var(--night) 45%, var(--night-deep) 100%);
+    color:var(--paper);
+    font-family:'Noto Sans KR',sans-serif;
+    min-height:100vh;
+    padding:48px 20px 80px;
+    position:relative;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      radial-gradient(circle at 12% 20%, rgba(255,255,255,0.05) 0, transparent 2px),
+      radial-gradient(circle at 82% 15%, rgba(255,255,255,0.04) 0, transparent 1.5px),
+      radial-gradient(circle at 65% 60%, rgba(255,255,255,0.035) 0, transparent 1.5px),
+      radial-gradient(circle at 30% 75%, rgba(255,255,255,0.05) 0, transparent 2px),
+      radial-gradient(circle at 92% 80%, rgba(255,255,255,0.04) 0, transparent 1.5px);
+    pointer-events:none;
+    z-index:0;
+  }
+  .wrap{max-width:720px;margin:0 auto;position:relative;z-index:1;}
+
+  /* ---------- Header ---------- */
+  .eyebrow{
+    text-align:center;
+    letter-spacing:0.35em;
+    font-size:11px;
+    color:var(--gold-bright);
+    text-transform:uppercase;
+    opacity:0.85;
+    margin-bottom:14px;
+  }
+  h1{
+    font-family:'Noto Serif KR',serif;
+    font-weight:900;
+    text-align:center;
+    font-size:clamp(30px,6vw,46px);
+    line-height:1.35;
+    margin:0 0 10px;
+    background:linear-gradient(180deg,#fbe9c2 0%, var(--gold-bright) 55%, var(--gold) 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    text-shadow:0 0 40px rgba(240,198,107,0.25);
+  }
+  .subtitle{
+    text-align:center;
+    font-weight:300;
+    font-size:15px;
+    color:var(--paper-soft);
+    opacity:0.8;
+    max-width:460px;
+    margin:0 auto 36px;
+    line-height:1.7;
+  }
+
+  /* ---------- Lantern row (signature element) ---------- */
+  .lanterns{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin:0 auto 40px;
+    flex-wrap:wrap;
+    max-width:520px;
+  }
+  .lantern{
+    width:26px;height:34px;
+    position:relative;
+    opacity:0.28;
+    transition:opacity 0.6s ease, filter 0.6s ease, transform 0.5s ease;
+  }
+  .lantern svg{width:100%;height:100%;display:block;}
+  .lantern.lit{
+    opacity:1;
+    filter:drop-shadow(0 0 10px rgba(240,198,107,0.85));
+    transform:translateY(-2px);
+  }
+  .lantern.dim{ opacity:0.28; filter:none; }
+
+  /* ---------- Card ---------- */
+  .card{
+    background:linear-gradient(180deg, rgba(242,234,217,0.06), rgba(242,234,217,0.03));
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:38px 32px;
+    position:relative;
+    backdrop-filter:blur(2px);
+  }
+  .card::before{
+    content:"";
+    position:absolute; top:0; left:0; right:0; height:1px;
+    background:linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+  }
+
+  /* progress */
+  .progress-row{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:24px;
+    font-size:12px; letter-spacing:0.08em; color:var(--gold-bright); opacity:0.85;
+  }
+  .progress-track{
+    flex:1; height:2px; background:rgba(240,198,107,0.15); margin:0 16px; position:relative; overflow:hidden;
+  }
+  .progress-fill{ height:100%; background:linear-gradient(90deg,var(--gold),var(--gold-bright)); width:0%; transition:width 0.5s ease; }
+
+  .q-label{ font-size:12px; letter-spacing:0.15em; color:var(--ember); opacity:0.9; margin-bottom:10px; font-weight:600;}
+  .q-text{
+    font-family:'Noto Serif KR',serif;
+    font-weight:600;
+    font-size:clamp(19px,3.4vw,23px);
+    line-height:1.6;
+    margin:0 0 28px;
+    color:#fbf6e9;
+  }
+
+  .options{display:flex; flex-direction:column; gap:12px; margin-bottom:8px;}
+  .opt{
+    text-align:left;
+    background:rgba(255,255,255,0.02);
+    border:1px solid rgba(240,198,107,0.18);
+    color:var(--paper);
+    padding:16px 18px;
+    border-radius:2px;
+    font-family:'Noto Sans KR',sans-serif;
+    font-size:15px;
+    cursor:pointer;
+    transition:all 0.25s ease;
+    display:flex; gap:12px; align-items:flex-start;
+  }
+  .opt:hover:not(:disabled){ border-color:var(--gold-bright); background:rgba(240,198,107,0.06); }
+  .opt-mark{
+    flex:0 0 auto; width:22px; height:22px; border-radius:50%;
+    border:1px solid rgba(240,198,107,0.4);
+    display:flex; align-items:center; justify-content:center;
+    font-size:11px; color:var(--gold-bright); font-weight:600;
+  }
+  .opt.correct{ border-color:var(--pine); background:rgba(76,103,83,0.25); }
+  .opt.correct .opt-mark{ background:var(--pine); border-color:var(--pine); color:#fff; }
+  .opt.wrong{ border-color:var(--ember); background:rgba(168,67,58,0.18); opacity:0.8;}
+  .opt.wrong .opt-mark{ background:var(--ember); border-color:var(--ember); color:#fff;}
+  .opt:disabled{ cursor:default; }
+
+  .story{
+    margin-top:22px;
+    padding:18px 20px;
+    background:rgba(0,0,0,0.18);
+    border-left:2px solid var(--gold);
+    font-size:14px; line-height:1.85; color:var(--paper-soft);
+    display:none;
+    animation:fadeIn 0.5s ease;
+  }
+  .story b{color:var(--gold-bright); font-weight:600;}
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+  .next-btn{
+    margin-top:24px;
+    display:none;
+    width:100%;
+    padding:15px;
+    background:transparent;
+    border:1px solid var(--gold-bright);
+    color:var(--gold-bright);
+    font-family:'Noto Serif KR',serif;
+    font-size:15px; letter-spacing:0.05em;
+    border-radius:2px;
+    cursor:pointer;
+    transition:all 0.25s ease;
+  }
+  .next-btn:hover{ background:var(--gold-bright); color:var(--night-deep); }
+
+  /* ---------- Intro / Result ---------- */
+  .center-panel{ text-align:center; }
+  .start-btn, .restart-btn{
+    margin-top:8px;
+    padding:16px 40px;
+    background:linear-gradient(180deg,var(--gold-bright),var(--gold));
+    color:var(--night-deep);
+    border:none;
+    font-family:'Noto Serif KR',serif;
+    font-weight:700;
+    font-size:16px;
+    border-radius:2px;
+    cursor:pointer;
+    letter-spacing:0.05em;
+    box-shadow:0 8px 30px rgba(204,154,61,0.25);
+    transition:transform 0.2s ease;
+  }
+  .start-btn:hover, .restart-btn:hover{ transform:translateY(-2px); }
+  .intro-desc{ font-size:14px; line-height:1.9; color:var(--paper-soft); opacity:0.85; margin:0 0 30px;}
+  .participant-badge{
+    font-size:12.5px; letter-spacing:0.03em; color:var(--gold-bright); opacity:0.75;
+    margin:0 0 22px; font-weight:500;
+  }
+  .participant-badge span{ font-weight:700; opacity:1; }
+  .reward-box{
+    display:none;
+    margin:0 auto 26px;
+    max-width:420px;
+    padding:18px 22px;
+    background:rgba(240,198,107,0.08);
+    border:1px solid rgba(240,198,107,0.4);
+    border-radius:2px;
+    font-size:13.5px;
+    line-height:1.85;
+    color:var(--paper-soft);
+  }
+  .reward-box b{ color:var(--gold-bright); }
+
+  .result-score{
+    font-family:'Noto Serif KR',serif;
+    font-weight:900;
+    font-size:56px;
+    background:linear-gradient(180deg,#fbe9c2,var(--gold-bright));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    margin:10px 0 4px;
+  }
+  .result-title{ font-family:'Noto Serif KR',serif; font-size:22px; font-weight:700; margin:0 0 14px; color:#fbf6e9;}
+  .result-msg{ font-size:14.5px; line-height:1.9; color:var(--paper-soft); max-width:480px; margin:0 auto 30px; }
+
+  .divider{
+    display:flex; align-items:center; gap:12px; margin:0 auto 26px; max-width:200px; opacity:0.6;
+  }
+  .divider span{ flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+  .divider .dot{ width:5px;height:5px; background:var(--gold-bright); border-radius:50%; flex:none;}
+
+  footer{
+    text-align:center; margin-top:44px; font-size:12px; color:var(--paper-soft); opacity:0.45; letter-spacing:0.05em;
+  }
+  .screen{ display:none; }
+  .screen.active{ display:block; }
+
+  @media (max-width:480px){
+    .card{padding:28px 20px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">2026 광복절 기념 · 동대문도서관 청렴 퀴즈</div>
+  <h1>광복의 빛,<br>청렴으로 잇다</h1>
+  <p class="subtitle">사사로움을 버리고 나라를 택했던 이들이 있습니다.<br>그 곧은 마음을 따라 열 개의 등불을 하나씩 밝혀봅니다.</p>
+
+  <div class="lanterns" id="lanternRow"></div>
+
+  <div class="card">
+
+    <!-- INTRO -->
+    <div class="screen active center-panel" id="screen-intro">
+      <div class="divider"><span></span><span class="dot"></span><span></span></div>
+      <p class="intro-desc">
+        1945년 8월 15일, 광복의 빛이 이 땅에 다시 비추기까지<br>
+        자신의 모든 것을 내어준 이들이 있었습니다.<br><br>
+        전 재산을 독립운동에 바친 이, 평생 청빈하게 살다 간 이,<br>
+        그리고 기업의 이익을 사회에 돌려준 이까지 —<br>
+        <b style="color:var(--gold-bright)">열 개의 질문</b>을 통해 그분들의 청렴한 삶과 정신을 마음에 새겨보고자 합니다.
+      </p>
+      <p class="participant-badge" id="introParticipant">지금까지 <span id="introCount">–</span>명이 함께 등불을 밝혔습니다</p>
+      <button class="start-btn" onclick="startQuiz()">등불 밝히러 가기</button>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="screen" id="screen-quiz">
+      <div class="progress-row">
+        <span id="qNum">01 / 10</span>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <span id="scoreLive">0점</span>
+      </div>
+      <div class="q-label" id="qLabel">인물 편</div>
+      <p class="q-text" id="qText"></p>
+      <div class="options" id="options"></div>
+      <div class="story" id="story"></div>
+      <button class="next-btn" id="nextBtn" onclick="nextQuestion()">다음 등불로 →</button>
+    </div>
+
+    <!-- RESULT -->
+    <div class="screen center-panel" id="screen-result">
+      <div class="divider"><span></span><span class="dot"></span><span></span></div>
+      <div class="result-score" id="resultScore">0 / 10</div>
+      <div class="result-title" id="resultTitle"></div>
+      <p class="result-msg" id="resultMsg"></p>
+      <p class="participant-badge" id="resultParticipant"></p>
+      <div class="reward-box" id="rewardBox"></div>
+      <button class="restart-btn" onclick="restartQuiz()">처음부터 다시 밝히기</button>
+    </div>
+
+  </div>
+
+  <footer>광복절 81주년 · 청렴한 마음으로 이어가는 우리의 빛</footer>
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    label:"인물 편",
+    q:"재산 6천 석(현재 기준 약 600억)을 처분해 독립자금으로 사용하고 6형제 일가족 전체와 함께 만주로 이주해 신흥무관학교를 세워 수많은 독립군 간부를 길러낸 인물은 누구일까요?",
+    options:["김구","이회영","유일한","윤동주"],
+    answer:1,
+    story:"<b>이회영</b> 선생은 명동 일대의 막대한 가문 재산을 모두 정리해 독립운동 자금으로 내놓고, 6형제 일가 전체와 함께 만주로 망명했습니다. 그렇게 세운 신흥무관학교에서 수많은 독립군 간부가 길러졌지만, 정작 선생은 광복을 보지 못한 채 뤼순 감옥에서 순국하셨습니다."
+  },
+  {
+    label:"인물 편",
+    q:"대한민국 임시정부 주석을 지냈으며, 평생 사사로운 이익을 취하지 않고 검소하게 살았던 인물, 「백범일지」의 저자는 누구일까요?",
+    options:["윤동주","조만식","김구","이회영"],
+    answer:2,
+    story:"<b>백범 김구</b> 선생은 임시정부를 이끄는 동안에도 개인의 안위나 재물을 탐하지 않고 오직 조국의 독립만을 향해 나아갔습니다. 그가 남긴 「백범일지」에는 검소하고 강직했던 삶의 태도가 고스란히 담겨 있습니다."
+  },
+  {
+    label:"인물 편",
+    q:"제약회사를 설립해 얻은 이익을 교육과 사회에 환원하고, 세상을 떠나며 자신의 재산 대부분을 사회에 남긴 것으로 유명한 인물은 누구일까요?",
+    options:["유일한","이상재","윤동주","김구"],
+    answer:0,
+    story:"<b>유일한</b> 박사는 유한양행을 세워 이룬 부를 개인의 것으로 쌓아두지 않고, 유한재단과 장학 사업을 통해 사회에 돌려주었습니다. 오늘날까지도 기업의 사회적 책임을 이야기할 때 가장 먼저 떠오르는 이름입니다."
+  },
+  {
+    label:"인물 편",
+    q:"독립협회와 YMCA 활동을 이끈 원로 계몽운동가로, 고종과 함께 있다가 탐관오리가 고종에게 보자기에 싼 뇌물을 바치자 \u201c상감 계신 방이 왜 이리 추운가\u201d라 일갈하며 서슴없이 그 뇌물을 보자기째 난로에 넣어 태워버린 일화로 유명한 인물은 누구일까요?",
+    options:["윤동주","이상재","김구","유일한"],
+    answer:1,
+    story:"<b>월남 이상재</b> 선생은 고종 앞에서 뇌물을 보자기째 난로에 태워버릴 만큼, 지위와 자리를 가리지 않고 불의와 타협하지 않았습니다. 높은 관직을 거치면서도 사사로운 재물을 탐하지 않고 청빈한 삶을 지켰으며, 독립협회와 YMCA를 이끌며 후학을 길러 오늘날까지 귀감이 되고 있습니다."
+  },
+  {
+    label:"인물 편",
+    q:"물산장려운동을 이끌며 평생 무명옷을 입고 검소하게 생활해 '조선의 간디'라 불리기도 했던 인물은 누구일까요?",
+    options:["조만식","윤동주","유일한","김구"],
+    answer:0,
+    story:"<b>고당 조만식</b> 선생은 물산장려운동을 이끌며 민족 경제의 자립을 외쳤고, 자신부터 무명옷을 입고 검소하게 살아 이를 몸소 실천했습니다. 그 소박한 삶의 태도로 오늘날까지 깊은 존경을 받고 있습니다."
+  },
+  {
+    label:"인물 편",
+    q:"일제 강점기 내내 단 한 줄의 친일 문장도 남기지 않았으며, 스스로에게 부끄럼 없는 삶을 시로 다짐하다 결국 광복을 넉 달 앞두고 일본 후쿠오카 형무소에서 순국한 시인은 누구일까요?",
+    options:["윤동주","이육사","심훈","이상재"],
+    answer:0,
+    story:"<b>윤동주</b> 시인은 짧은 생애 동안 단 한 편의 훼절한 작품도 남기지 않았습니다. 「서시」에서 '죽는 날까지 하늘을 우러러 한 점 부끄럼이 없기를' 다짐했던 그 마음처럼, 스스로에게 떳떳한 삶을 살고자 했던 청렴한 정신으로 오늘날까지 널리 사랑받고 있습니다."
+  },
+  {
+    label:"명언 편",
+    q:"다음 중 윤동주 시인의 「서시」에 나오는 구절은 무엇일까요?",
+    options:[
+      "잎새에 이는 바람에도 나는 괴로워했다",
+      "나 보기가 역겨워 가실 때에는",
+      "그날이 오면 그날이 오며는",
+      "빼앗긴 들에도 봄은 오는가"
+    ],
+    answer:0,
+    story:"윤동주 시인은 작은 바람 한 줄기에도 스스로를 돌아보며 괴로워했다고 고백합니다. 이렇듯 예민한 양심으로 늘 자신을 성찰했던 태도야말로, 타협 없이 지켜낸 그의 청렴한 정신을 가장 잘 보여줍니다."
+  },
+  {
+    label:"명언 편",
+    q:"백범 김구 선생이 「백범일지」의 '나의 소원'에서 우리나라가 되기를 바란다고 밝힌 나라는 어떤 나라였을까요?",
+    options:[
+      "세계에서 가장 부강한 나라",
+      "세계에서 가장 아름다운 나라",
+      "세계에서 가장 넓은 나라",
+      "세계에서 가장 강한 군대를 가진 나라"
+    ],
+    answer:1,
+    story:"김구 선생은 힘이 아닌 문화의 힘으로 세계를 감동시키는, '가장 아름다운 나라'가 되기를 소원했습니다. 부강함보다 품격을 먼저 생각한 그 마음이 청렴한 삶의 태도와도 맞닿아 있습니다."
+  },
+  {
+    label:"명언 편",
+    q:"유일한 박사가 남긴 삶의 신념과 가장 가까운 문장은 무엇일까요?",
+    options:[
+      "기업의 이익은 그 기업을 키워준 사회에 돌려주어야 한다",
+      "재물은 자손에게 물려주는 것이 최선이다",
+      "이익은 오직 회사의 성장을 위해서만 써야 한다",
+      "기업의 목적은 이윤 그 자체에 있다"
+    ],
+    answer:0,
+    story:"유일한 박사는 기업이 얻은 이익이 결국 그 사회로부터 나온 것이라 믿었습니다. 그래서 세상을 떠나며 자신의 재산 대부분을 교육과 공익을 위해 남겼습니다."
+  },
+  {
+    label:"명언 편",
+    q:"이회영 선생은 만주로 떠나기로 결심하며 “우리가 그 동안 국가에서 그렇게 많은 녹을 받은 세족이면 그에 마땅한 행동을 하는 것이 맞다.”는 말을 형제들에게 남겼다고 하는데요, 그 말의 뜻은 무엇일까요?",
+    options:[
+      "나라의 녹을 받아온 만큼 그에 마땅한 책임을 다해야 한다",
+      "재산을 지키는 것이 후손의 도리다",
+      "때를 기다려 훗날을 도모하자",
+      "가족의 안위를 먼저 살펴야 한다"
+    ],
+    answer:0,
+    story:"이회영 선생 집안은 대대로 나라의 녹을 받아온 명문가였습니다. 선생은 그렇게 나라로부터 받은 것이 많은 만큼, 나라가 위태로울 때 마땅히 그 책임을 다해야 한다고 여겼습니다. 그래서 온 가문의 재산과 안락한 삶을 뒤로한 채 6형제 일가 전체와 함께 만주로 떠났고, 이 결단은 오늘날까지도 노블레스 오블리주의 상징으로 남아 있습니다."
+  }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function buildLanterns(){
+  const row = document.getElementById('lanternRow');
+  row.innerHTML = '';
+  for(let i=0;i<QUESTIONS.length;i++){
+    const d = document.createElement('div');
+    d.className = 'lantern dim';
+    d.id = 'lant-'+i;
+    d.innerHTML = `<svg viewBox="0 0 26 34" fill="none">
+      <ellipse cx="13" cy="6" rx="4" ry="2" fill="#8a6a2a"/>
+      <rect x="11" y="2" width="4" height="4" fill="#8a6a2a"/>
+      <path d="M3 10 Q13 4 23 10 L21 26 Q13 32 5 26 Z" fill="url(#g${i})" stroke="#f0c66b" stroke-width="1"/>
+      <line x1="13" y1="10" x2="13" y2="28" stroke="#8a6a2a" stroke-width="0.6"/>
+      <defs>
+        <radialGradient id="g${i}" cx="50%" cy="45%" r="60%">
+          <stop offset="0%" stop-color="#f8e0a0"/>
+          <stop offset="100%" stop-color="#a8433a"/>
+        </radialGradient>
+      </defs>
+    </svg>`;
+    row.appendChild(d);
+  }
+}
+buildLanterns();
+
+/* ---------- 참여자 카운팅 (CountAPI 무료 카운터 서비스 이용) ---------- */
+/* namespace/key 조합으로 고유 카운터가 생성됩니다. 다른 기관과 겹치지 않도록
+   충분히 구체적인 이름을 사용했습니다. 필요시 자유롭게 바꾸셔도 됩니다. */
+const COUNTAPI_NAMESPACE = "dongdaemun-library";
+const COUNTAPI_KEY = "cheongryeom-quiz-2026";
+let myParticipantNumber = null;
+
+async function loadParticipantCount(){
+  const el = document.getElementById('introCount');
+  try{
+    const res = await fetch(`https://api.countapi.xyz/get/${COUNTAPI_NAMESPACE}/${COUNTAPI_KEY}`);
+    const data = await res.json();
+    el.textContent = (data.value || 0).toLocaleString('ko-KR');
+  }catch(e){
+    el.textContent = '0';
+  }
+}
+
+async function incrementParticipantCount(){
+  try{
+    const res = await fetch(`https://api.countapi.xyz/hit/${COUNTAPI_NAMESPACE}/${COUNTAPI_KEY}`);
+    const data = await res.json();
+    myParticipantNumber = data.value;
+    document.getElementById('introCount').textContent = (data.value || 0).toLocaleString('ko-KR');
+  }catch(e){
+    console.error('참여자 수 기록 실패:', e);
+    myParticipantNumber = null;
+  }
+}
+
+loadParticipantCount();
+
+function startQuiz(){
+  switchScreen('screen-quiz');
+  renderQuestion();
+  incrementParticipantCount();
+}
+
+function switchScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function renderQuestion(){
+  answered = false;
+  const item = QUESTIONS[current];
+  document.getElementById('qNum').textContent = String(current+1).padStart(2,'0') + ' / ' + QUESTIONS.length;
+  document.getElementById('scoreLive').textContent = score + '점';
+  document.getElementById('progressFill').style.width = (current/QUESTIONS.length*100) + '%';
+  document.getElementById('qLabel').textContent = item.label;
+  document.getElementById('qText').textContent = item.q;
+
+  const optWrap = document.getElementById('options');
+  optWrap.innerHTML = '';
+  const marks = ['①','②','③','④'];
+  item.options.forEach((opt, idx)=>{
+    const btn = document.createElement('button');
+    btn.className = 'opt';
+    btn.innerHTML = `<span class="opt-mark">${marks[idx]}</span><span>${opt}</span>`;
+    btn.onclick = ()=>selectOption(idx, btn);
+    optWrap.appendChild(btn);
+  });
+
+  document.getElementById('story').style.display = 'none';
+  document.getElementById('story').innerHTML = '';
+  document.getElementById('nextBtn').style.display = 'none';
+}
+
+function selectOption(idx, btn){
+  if(answered) return;
+  answered = true;
+  const item = QUESTIONS[current];
+  const allOpts = document.querySelectorAll('.opt');
+  allOpts.forEach(o=>o.disabled = true);
+
+  if(idx === item.answer){
+    btn.classList.add('correct');
+    score++;
+    const lant = document.getElementById('lant-'+current);
+    lant.classList.remove('dim');
+    lant.classList.add('lit');
+  } else {
+    btn.classList.add('wrong');
+    allOpts[item.answer].classList.add('correct');
+  }
+
+  document.getElementById('scoreLive').textContent = score + '점';
+  const storyBox = document.getElementById('story');
+  storyBox.innerHTML = item.story;
+  storyBox.style.display = 'block';
+  document.getElementById('nextBtn').style.display = 'block';
+  document.getElementById('nextBtn').textContent = (current === QUESTIONS.length-1) ? '결과 확인하기 →' : '다음 등불로 →';
+}
+
+function nextQuestion(){
+  current++;
+  if(current >= QUESTIONS.length){
+    showResult();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResult(){
+  document.getElementById('progressFill').style.width = '100%';
+  switchScreen('screen-result');
+  document.getElementById('resultScore').textContent = score + ' / ' + QUESTIONS.length;
+
+  let title, msg;
+  if(score >= 9){
+    title = '온전히 이어받은 빛';
+    msg = '선생님들이 지켜낸 청렴의 정신을 마음 깊이 새기셨습니다. 오늘 밝힌 열 개의 등불처럼, 그 빛을 일상 속에서도 이어가시길 바랍니다.';
+  } else if(score >= 6){
+    title = '조금씩 가까워진 마음';
+    msg = '선생님들의 삶과 정신에 한 걸음 더 다가가셨습니다. 완벽한 정답보다 소중한 건, 그분들을 떠올리며 보낸 이 시간이었을 거예요.';
+  } else if(score >= 3){
+    title = '작은 불빛 하나';
+    msg = '몇 개의 등불이 오늘 처음으로 마음에 켜졌습니다. 다시 도전하며 나머지 이야기들도 천천히 만나보시길 바랍니다.';
+  } else {
+    title = '이제 막 밝힌 첫 불씨';
+    msg = '오늘 처음 만난 이야기들이 있으셨죠. 광복절, 도서관에 오신 김에 이분들의 책과 자료를 한 번 찾아보시는 건 어떨까요.';
+  }
+  document.getElementById('resultTitle').textContent = title;
+  document.getElementById('resultMsg').textContent = msg;
+
+  const pEl = document.getElementById('resultParticipant');
+  if(myParticipantNumber){
+    pEl.textContent = '당신은 지금까지 ' + myParticipantNumber.toLocaleString('ko-KR') + '번째로 등불을 밝힌 참여자입니다';
+  } else {
+    pEl.textContent = '';
+  }
+
+  const rewardBox = document.getElementById('rewardBox');
+  if(score >= 9){
+    rewardBox.innerHTML = '정답을 <b>9개 이상</b> 맞추신 분은 결과 화면을 캡처하여<br><b>4층 종합자료1실 데스크</b>로 가지고 와주세요.<br>청렴 사탕을 선물로 드립니다 🍬';
+    rewardBox.style.display = 'block';
+  } else {
+    rewardBox.innerHTML = '다시 도전하여 <b>정답 9개 이상</b>을 맞추시면<br>4층 종합자료1실 데스크에서 청렴 사탕을 받아가실 수 있어요!';
+    rewardBox.style.display = 'block';
+  }
+}
+
+function restartQuiz(){
+  current = 0; score = 0; answered = false;
+  buildLanterns();
+  switchScreen('screen-intro');
+}
+</script>
+</body>
+</html>
