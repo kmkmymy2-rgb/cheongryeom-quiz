@@ -437,18 +437,19 @@ function buildLanterns(){
 buildLanterns();
 
 /* ---------- 참여자 카운팅 (CountAPI 무료 카운터 서비스 이용) ---------- */
-/* namespace/key 조합으로 고유 카운터가 생성됩니다. 다른 기관과 겹치지 않도록
-   충분히 구체적인 이름을 사용했습니다. 필요시 자유롭게 바꾸셔도 됩니다. */
-const COUNTAPI_NAMESPACE = "dongdaemun-library";
-const COUNTAPI_KEY = "cheongryeom-quiz-2026";
+/* 기존 countapi.xyz가 서비스 종료되어, 동일한 방식의 대체 서비스로 교체했습니다.
+   namespace 개념이 없어 고유한 키 하나로 카운터를 식별합니다. */
+const COUNTAPI_BASE = "https://countapi.mileshilliard.com/api/v1";
+const COUNTAPI_KEY = "dongdaemun-library-cheongryeom-quiz-2026";
 let myParticipantNumber = null;
 
 async function loadParticipantCount(){
   const el = document.getElementById('introCount');
   try{
-    const res = await fetch(`https://api.countapi.xyz/get/${COUNTAPI_NAMESPACE}/${COUNTAPI_KEY}`);
+    const res = await fetch(`${COUNTAPI_BASE}/get/${COUNTAPI_KEY}`);
+    if(!res.ok){ el.textContent = '0'; return; }
     const data = await res.json();
-    el.textContent = (data.value || 0).toLocaleString('ko-KR');
+    el.textContent = Number(data.value || 0).toLocaleString('ko-KR');
   }catch(e){
     el.textContent = '0';
   }
@@ -456,10 +457,10 @@ async function loadParticipantCount(){
 
 async function incrementParticipantCount(){
   try{
-    const res = await fetch(`https://api.countapi.xyz/hit/${COUNTAPI_NAMESPACE}/${COUNTAPI_KEY}`);
+    const res = await fetch(`${COUNTAPI_BASE}/hit/${COUNTAPI_KEY}`);
     const data = await res.json();
-    myParticipantNumber = data.value;
-    document.getElementById('introCount').textContent = (data.value || 0).toLocaleString('ko-KR');
+    myParticipantNumber = Number(data.value);
+    document.getElementById('introCount').textContent = Number(data.value || 0).toLocaleString('ko-KR');
   }catch(e){
     console.error('참여자 수 기록 실패:', e);
     myParticipantNumber = null;
